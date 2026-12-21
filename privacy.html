@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Privacy Policy — atempo</title>
-  <meta name="description" content="Privacy Policy for atempo iOS v1. Local-first storage, no account required, zero tracking by default.">
+  <meta name="description" content="How atempo for iOS stores practice records, checks app settings and handles optional diagnostics in development builds.">
   <link rel="icon" type="image/png" sizes="32x32" href="./assets/icon-32.png">
   <link rel="apple-touch-icon" sizes="180x180" href="./assets/icon-180.png">
   <link rel="stylesheet" href="./styles.css">
@@ -27,7 +27,7 @@
       <section class="hero">
         <span class="badge"><span class="badge-dot" aria-hidden="true"></span>Data Not Collected · Local-First</span>
         <h1>atempo Privacy Policy</h1>
-        <p class="meta-date">Effective date: 2026-11-18</p>
+        <p class="meta-date">Updated on December 22, 2026</p>
       </section>
 
       <div class="stack">
@@ -39,7 +39,7 @@
           <h2>Data stored on your device</h2>
           <p>atempo stores your language preference, practice history, favorites, and an internal random installation key locally on your device.</p>
           <p>If you unlock the free App Store 3-Day Trial ($0 Non-Consumable purchase), StoreKit provides transaction verification and the trial start and expiration timestamps are stored locally in Apple's iOS Keychain on your device so offline access and expiration state persist consistently across launches and reinstalls without creating an account.</p>
-          <p>An account is not required in atempo iOS v1. Cloud backup and account synchronization are not enabled. You can voluntarily export and restore a local JSON backup of your practice history at any time in Settings.</p>
+          <p>You can use atempo without an account. Cloud backup and account synchronization are disabled. In Settings, you can export or restore a JSON backup of your practice history and favorites. You choose where to save or share the exported file.</p>
         </section>
 
         <section class="card">
@@ -48,15 +48,16 @@
         </section>
 
         <section class="card">
-          <h2>Optional diagnostics and analytics</h2>
-          <p>Anonymous analytics and crash diagnostics are <strong>off by default</strong> on fresh installations and are not exposed as an active tracking prompt or Settings toggle in the current iOS build. No analytics or crash reporting SDK initializes or transmits telemetry data unless explicitly enabled in a future opt-in release or diagnostic build.</p>
-          <p>If telemetry is ever enabled in a future opt-in configuration, atempo restricts events to bounded pseudonymous app-interaction events (such as practice selection, playback lifecycle, paywall views, or verified purchase/trial events), playback errors, crash logs, app version, build number, and a random installation identifier. Because a stable installation identifier links events from the same installation, it is pseudonymous rather than guaranteed unidentifiable.</p>
+          <h2>App settings and diagnostics</h2>
+          <p>When a configuration address is set, atempo can request updated settings over HTTPS at launch. Valid settings can change feature availability, which practices require Pro, and maintenance or update notices. The request does not include your practice history, favorites, or installation key. If the check fails, the app uses valid cached settings or its built-in defaults.</p>
+          <p>The iOS App Store build <strong>disables analytics and crash reporting</strong>. Remote settings and earlier opt-in preferences cannot enable either service in this build.</p>
+          <p>In development builds only, diagnostics require both a configuration that permits collection and an opt-in on the device. They may include practice selection, playback and purchase events, errors, crash reports, the app version, build number, and a random installation identifier. The identifier can link events from the same installation.</p>
           <p>This telemetry layer does not upload Coach answers, free-text notes, mood/journal entries, HRV or heart-rate values, health diagnoses, names, email addresses, contacts, microphone recordings, precise location, or advertising identifiers.</p>
         </section>
 
         <section class="card">
           <h2>Offline audio playback</h2>
-          <p>All guided and ambient audio tracks included in atempo iOS v1 are bundled locally on your device. Remote audio CDN downloads are disabled in this release, so sessions play offline without sending audio download requests.</p>
+          <p>The included guided practices and ambient sounds play from your device. Starting with version 1.0.3, both the 5-minute and 10-minute versions of the guided practices include English and Mandarin audio for offline use.</p>
         </section>
 
         <section class="card">
